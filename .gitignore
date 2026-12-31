@@ -1,0 +1,18 @@
+# WorkBuddy 项目元数据，不随源码公开
+.workbuddy/
+.wbapp_*.genie
+
+# 本机路径，不应提交
+local.properties
+
+# 构建产物
+IrVoiceZapper/.gradle/
+IrVoiceZapper/build/
+IrVoiceZapper/app/build/
+IrVoiceZapper/*.iml
+.idea/
+*.class
+
+# 安装包通过 GitHub Releases 分发，不提交二进制
+*.apk
+IrVoiceZapper-project.zip
