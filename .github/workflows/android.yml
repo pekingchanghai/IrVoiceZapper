@@ -35,6 +35,9 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --console=plain
+
       - name: Build debug APK
         run: ./gradlew assembleDebug --console=plain
 

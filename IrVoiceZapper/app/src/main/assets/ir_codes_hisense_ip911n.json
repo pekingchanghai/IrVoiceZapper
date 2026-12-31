@@ -1,0 +1,43 @@
+{
+  "_readme": [
+    "海信 IP911N（北京联通 IPTV）红外码库 —— 默认键值取自广电总局《机顶盒通用遥控技术要求和测量方法》的 NEC 机顶盒键值表。",
+    "协议格式：标准 NEC，38kHz 载波，帧 = 引导码 9ms/4.5ms + 8bit 用户码 + 8bit 用户反码 + 8bit 命令码 + 8bit 命令反码，低位在前。",
+    "机顶盒默认用户码 0x3A（备用 0x3C）。若实测机顶盒不响应，先在 App 调试面板用「地址码覆盖」试 0x3C；",
+    "仍不响应说明该批次遥控器不是国标键值，需要抓包：用带红外接收的抓码器/逻辑分析仪（或带学习功能的万能遥控器 App）对着原装遥控器按键，",
+    "读出用户码与每个按键的命令码，替换下面 keys 里对应条目的 command 值（customCode 若整批不同则改顶层 customCode）即可，无需改代码。",
+    "字段说明：customCode 为 8bit 用户码（写 0x100 以上的 16bit 值则自动按扩展 NEC 发送，此时无用户反码）；command 为 8bit 命令码。",
+    "单个按键也可以写自己的 customCode 覆盖顶层值（可选字段）。"
+  ],
+  "device": "海信 IP911N（北京联通 IPTV）",
+  "protocol": "NEC",
+  "carrierHz": 38000,
+  "customCode": "0x3A",
+  "customCodeCandidates": ["0x3A", "0x3C"],
+  "keys": [
+    { "id": "POWER",    "label": "电源",   "command": "0x66" },
+    { "id": "HOME",     "label": "主页",   "command": "0x4A" },
+    { "id": "BACK",     "label": "返回",   "command": "0x29" },
+    { "id": "MENU",     "label": "菜单",   "command": "0x65" },
+    { "id": "OK",       "label": "确定",   "command": "0x28" },
+    { "id": "UP",       "label": "上",     "command": "0x52" },
+    { "id": "DOWN",     "label": "下",     "command": "0x51" },
+    { "id": "LEFT",     "label": "左",     "command": "0x50" },
+    { "id": "RIGHT",    "label": "右",     "command": "0x4F" },
+    { "id": "VOL_UP",   "label": "音量+",  "command": "0xE9" },
+    { "id": "VOL_DOWN", "label": "音量-",  "command": "0xEA" },
+    { "id": "MUTE",     "label": "静音",   "command": "0xE2" },
+    { "id": "CH_UP",    "label": "频道+",  "command": "0x4B" },
+    { "id": "CH_DOWN",  "label": "频道-",  "command": "0x4E" },
+    { "id": "LIVE",     "label": "直播",   "command": "0x3D" },
+    { "id": "NUM_1",    "label": "1",      "command": "0x1E" },
+    { "id": "NUM_2",    "label": "2",      "command": "0x1F" },
+    { "id": "NUM_3",    "label": "3",      "command": "0x20" },
+    { "id": "NUM_4",    "label": "4",      "command": "0x21" },
+    { "id": "NUM_5",    "label": "5",      "command": "0x22" },
+    { "id": "NUM_6",    "label": "6",      "command": "0x23" },
+    { "id": "NUM_7",    "label": "7",      "command": "0x24" },
+    { "id": "NUM_8",    "label": "8",      "command": "0x25" },
+    { "id": "NUM_9",    "label": "9",      "command": "0x26" },
+    { "id": "NUM_0",    "label": "0",      "command": "0x27" }
+  ]
+}
